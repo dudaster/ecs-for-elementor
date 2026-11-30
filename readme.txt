@@ -3,8 +3,8 @@ Contributors: dudaster
 Tags: elementor, dark mode, color scheme, loop, container
 Donate link: https://www.paypal.me/dudaster
 Requires at least: 6.0
-Tested up to: 7.1
-Stable tag: 4.3.15
+Tested up to: 7.2
+Stable tag: 4.3.16
 Requires PHP: 8.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0
@@ -113,6 +113,10 @@ Dark Mode Colours, Menu Responsive, Editorial Text, Style Templates, JSON PowerE
 5. Style Templates — saving and applying a style preset from the Style tab.
 
 == Changelog ==
+
+= 4.3.16 =
+* Tested with WordPress 7.2.
+* Improved: refreshed the Integrations section on the Modules page.
 
 = 4.3.15 =
 * Security: improved output escaping and input validation in several areas of the plugin. Updating is recommended.

@@ -6,12 +6,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( ! function_exists( 'is_plugin_active' ) ) {
 	require_once ABSPATH . 'wp-admin/includes/plugin.php';
 }
+require_once ECS_PATH . 'admin/class-ecs-aicom-promo.php';
 
 // ── Integrations data ──────────────────────────────────────────────────────────
 $integrations = [
 	[
 		'id'          => 'aicom',
-		'title'       => 'AICOM — AI Commander',
+		'title'       => 'AICOM: AI Commander',
 		'description' => 'Use your AI subscription to manage WordPress: create Elementor pages, update content, automate tasks, and stay fully in control.',
 		'plugin_file' => 'aicom/aicom.php',
 		'link'        => admin_url( 'plugin-install.php?s=aicom&tab=search&type=term' ),
@@ -19,18 +20,18 @@ $integrations = [
 		'bg'          => '#efffdb',
 	],
 	[
-		'id'          => 'widget_finder',
-		'title'       => 'Widget Finder for Elementor',
-		'description' => 'Search and install Elementor widgets without leaving the editor. Discover thousands of widgets from WordPress.org in a single click.',
-		'plugin_file' => 'widget-finder-for-elementor/widget-finder-for-elementor.php',
-		'link'        => 'https://github.com/dudaster/widget-finder-for-elementor/releases/latest',
-		'link_target' => '_blank',
+		'id'          => 'clautron',
+		'title'       => 'Clautron',
+		'description' => 'Get the feature, not the plugin. Add exactly the WordPress capability you need: inspectable, secure, and reversible.',
+		'plugin_file' => 'clautron/clautron.php',
+		'link'        => admin_url( 'plugin-install.php?s=clautron&tab=search&type=term' ),
+		'link_target' => '_self',
 		'bg'          => '#fff3e0',
 	],
 	[
 		'id'          => 'ele_conditions',
 		'title'       => 'Ele Conditions',
-		'description' => 'Trigger actions on any Elementor element: show, hide, animate, or redirect on click, scroll, hover, or exit — no code needed.',
+		'description' => 'Trigger actions on any Elementor element: show, hide, animate, or redirect on click, scroll, hover, or exit. No code needed.',
 		'plugin_file' => 'ele-conditions/ele-conditions.php',
 		'link'        => admin_url( 'plugin-install.php?s=ele+conditions&tab=search&type=term' ),
 		'link_target' => '_self',
@@ -294,6 +295,8 @@ $render_integration = function( array $int ) {
 			<p><?php esc_html_e( 'Module settings saved.', 'ele-custom-skin' ); ?></p>
 		</div>
 	<?php endif; ?>
+
+	<?php ECS_AICOM_Promo::render_banner(); ?>
 
 	<!-- ── INTEGRATIONS ──────────────────────────────────────── -->
 	<div class="ecs-section-header ecs-section-header--integrations">

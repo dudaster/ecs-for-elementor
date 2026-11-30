@@ -29,6 +29,9 @@ final class ECS_Core {
 		if ( is_admin() ) {
 			require_once ECS_PATH . 'admin/class-ecs-admin.php';
 			new ECS_Admin( $this->modules_manager );
+
+			require_once ECS_PATH . 'admin/class-ecs-aicom-promo.php';
+			new ECS_AICOM_Promo();
 		}
 
 		add_action( 'init', [ $this, 'load_textdomain' ] );

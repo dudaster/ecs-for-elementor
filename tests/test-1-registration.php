@@ -67,16 +67,22 @@ ecs_ok( count( $all ) >= 6, 'get_all() returnează cel puțin 6 module (' . coun
 $active_ids = array_filter( array_keys( $expected_free ), fn( $id ) => $manager->is_active( $id ) );
 ecs_ok( count( $active_ids ) >= 1, 'Cel puțin un modul free este activ (' . implode( ', ', $active_ids ) . ')' );
 
-// Testăm că set_active() + is_active() funcționează (toggle temporar pe un modul)
-$test_id     = 'editorial_text';
-$was_active  = $manager->is_active( $test_id );
-$new_active  = $was_active
-	? array_diff( $active_ids, [ $test_id ] )
-	: array_merge( $active_ids, [ $test_id ] );
+// Testăm că set_active() + is_active() funcționează (toggle temporar pe un modul).
+// Pornim de la lista salvată completă, nu doar de la modulele free, ca restaurarea
+// să nu dezactiveze modulele Pro sau pe cele activate pentru alte teste.
+$original_ids = (array) get_option( 'ecs_active_modules', [] );
+$test_id      = 'editorial_text';
+$was_active   = $manager->is_active( $test_id );
+$new_active   = $was_active
+	? array_diff( $original_ids, [ $test_id ] )
+	: array_merge( $original_ids, [ $test_id ] );
 
 $manager->set_active( $new_active );
 ecs_ok( $manager->is_active( $test_id ) === ! $was_active, "set_active() schimbă starea lui $test_id" );
 
-// Restaurăm starea originală
-$manager->set_active( $active_ids );
+// Restaurăm starea originală. set_active() păstrează doar modulele înregistrate acum,
+// deci rescriem opțiunea exact cum era (ex. module Pro când Pro nu e încărcat).
+$manager->set_active( $original_ids );
+update_option( 'ecs_active_modules', $original_ids );
 ecs_ok( $manager->is_active( $test_id ) === $was_active, "set_active() restaurează starea originală" );
+ecs_ok( get_option( 'ecs_active_modules', [] ) === $original_ids, 'ecs_active_modules restaurat complet (' . count( $original_ids ) . ' module)' );

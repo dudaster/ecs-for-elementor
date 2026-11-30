@@ -1,0 +1,154 @@
+/* ============================================================
+   AICOM promotion: admin notice + ECS Modules banner
+   ============================================================ */
+
+/* ── Admin notice ─────────────────────────────────────────── */
+
+.ecs-aicom-notice {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	position: relative;
+	padding: 10px 38px 10px 12px;
+}
+
+.ecs-aicom-notice__icon {
+	flex: 0 0 40px;
+	margin-top: 6px;
+	border-radius: 9px;
+}
+
+.ecs-aicom-notice__body p {
+	margin: 0.4em 0;
+}
+
+.ecs-aicom-notice .ecs-aicom-notice__title {
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.ecs-aicom-notice .ecs-aicom-notice__meta {
+	color: #646970;
+}
+
+/* ── Example prompts (notice + banner) ────────────────────── */
+
+.ecs-aicom-prompts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 6px 0 8px;
+	padding: 0;
+	list-style: none;
+}
+
+.ecs-aicom-prompts li {
+	margin: 0;
+	padding: 3px 10px;
+	border-radius: 12px;
+	background: #f0f0f1;
+	border: 1px solid #dcdcde;
+	font-size: 12px;
+	line-height: 1.6;
+	color: #1d2327;
+}
+
+.ecs-aicom-notice__actions {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 14px;
+}
+
+.ecs-aicom-notice .notice-dismiss {
+	text-decoration: none;
+}
+
+/* ── Modules page banner ──────────────────────────────────── */
+
+.ecs-aicom-banner {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	margin: 0 0 28px;
+	padding: 22px 24px;
+	border-radius: 10px;
+	background: #16181d;
+	color: #f1ede4;
+}
+
+.ecs-aicom-banner__icon {
+	flex: 0 0 56px;
+	border-radius: 13px;
+	box-shadow: 0 0 0 1px rgba(241, 237, 228, 0.15);
+}
+
+.ecs-aicom-banner__body {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.ecs-aicom-banner__eyebrow {
+	display: block;
+	margin-bottom: 4px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.6px;
+	text-transform: uppercase;
+	color: #e85d2c;
+}
+
+.ecs-aicom-banner__title {
+	margin: 0 0 6px;
+	padding: 0;
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.3;
+	color: #f1ede4;
+}
+
+.ecs-aicom-banner__text {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.55;
+	color: rgba(241, 237, 228, 0.78);
+}
+
+.ecs-aicom-banner .ecs-aicom-prompts li {
+	background: rgba(241, 237, 228, 0.08);
+	border-color: rgba(241, 237, 228, 0.18);
+	color: #f1ede4;
+}
+
+.ecs-aicom-banner .ecs-aicom-banner__cta {
+	flex: 0 0 auto;
+	padding: 4px 18px;
+	border: 0;
+	border-radius: 6px;
+	background: #e85d2c;
+	color: #fff;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.ecs-aicom-banner .ecs-aicom-banner__cta:hover,
+.ecs-aicom-banner .ecs-aicom-banner__cta:focus {
+	background: #cf4c1e;
+	color: #fff;
+}
+
+.ecs-aicom-banner .ecs-aicom-banner__cta:focus {
+	box-shadow: 0 0 0 2px #16181d, 0 0 0 4px #e85d2c;
+}
+
+@media screen and (max-width: 782px) {
+	.ecs-aicom-banner {
+		flex-wrap: wrap;
+		align-items: flex-start;
+	}
+
+	.ecs-aicom-banner .ecs-aicom-banner__cta {
+		width: 100%;
+		text-align: center;
+	}
+}

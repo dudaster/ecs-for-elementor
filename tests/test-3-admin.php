@@ -105,8 +105,10 @@ ecs_ok( $manager->is_active( 'color_scheme' ),    'is_active(color_scheme) = tru
 ecs_ok( $manager->is_active( 'editorial_text' ),  'is_active(editorial_text) = true' );
 ecs_ok( ! $manager->is_active( 'mobile_menu' ),   'is_active(mobile_menu) = false' );
 
-// Restaurăm starea originală
+// Restaurăm starea originală. set_active() păstrează doar modulele înregistrate acum,
+// deci rescriem opțiunea exact cum era (ex. module Pro când Pro nu e încărcat).
 $manager->set_active( $original );
+update_option( 'ecs_active_modules', $original );
 ecs_ok(
 	get_option( 'ecs_active_modules', [] ) === $original,
 	'Starea originală restaurată (' . implode( ', ', $original ) . ')'
