@@ -6,8 +6,10 @@
  *  - CSS custom properties prefixed with --ecs-
  *  - Scheme toggling via <html data-ecs-scheme="alt">
  *  - ECS Color Switcher Elementor widget
- *  - Cookie-based persistence (cache-safe, readable server-side)
+ *  - Cookie-based persistence (cache-safe, readable server-side), kept only for
+ *    the browser session when the WP Consent API reports no "preferences" consent
  *  - Anti-FOUC inline script injected in <head>
+ *  - Suggested privacy policy text and the cookie's WP Consent API entry
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -44,6 +46,48 @@ class ECS_Color_Scheme_Module extends ECS_Module_Base {
 
 		// Register "Dark Mode Colours" tab in Elementor Site Settings → Global section
 		add_action( 'elementor/kit/register_tabs', [ $this, 'register_kit_tab' ] );
+
+		// Privacy: suggested policy text and the switcher cookie's consent entry.
+		add_action( 'admin_init', [ $this, 'add_privacy_policy_content' ] );
+		add_action( 'init', [ $this, 'register_consent_cookie' ] );
+	}
+
+	/**
+	 * Suggested text for Settings → Privacy → Policy Guide.
+	 */
+	public function add_privacy_policy_content(): void {
+		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
+			return;
+		}
+
+		wp_add_privacy_policy_content( 'ECS - Ele Custom Skin for Elementor', $this->get_privacy_policy_content() );
+	}
+
+	public function get_privacy_policy_content(): string {
+		$content = '<p class="privacy-policy-tutorial">'
+			. esc_html__( 'The Dark Mode Switcher widget sets one cookie, and only after a visitor uses it. You need this text only if the widget is on your site.', 'ele-custom-skin' )
+			. '</p><p><strong class="privacy-policy-tutorial">' . esc_html__( 'Suggested text:', 'ele-custom-skin' ) . ' </strong>'
+			. esc_html__( 'If you switch this site to dark mode, we store your choice in a cookie named ecs_color_scheme, so the next pages also open in dark mode. The cookie contains no personal data and lasts one year. If this site asks for your consent to preference cookies and you have not given it, your choice is kept only until you close your browser. Switching back to light mode deletes the cookie.', 'ele-custom-skin' )
+			. '</p>';
+
+		return wp_kses_post( $content );
+	}
+
+	/**
+	 * Describe the switcher cookie to consent plugins that use the WP Consent API.
+	 */
+	public function register_consent_cookie(): void {
+		if ( ! function_exists( 'wp_add_cookie_info' ) ) {
+			return;
+		}
+
+		wp_add_cookie_info(
+			'ecs_color_scheme',
+			'ECS - Ele Custom Skin for Elementor',
+			'preferences',
+			__( '1 year', 'ele-custom-skin' ),
+			__( 'Remembers the dark mode choice made with the Dark Mode Switcher.', 'ele-custom-skin' )
+		);
 	}
 
 	/**

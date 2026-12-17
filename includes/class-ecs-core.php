@@ -36,6 +36,10 @@ final class ECS_Core {
 
 		add_action( 'init', [ $this, 'load_textdomain' ] );
 		add_action( 'elementor/elements/categories_registered', [ $this, 'register_widget_category' ] );
+
+		// WP Consent API: the only thing ECS stores in visitors' browsers is the
+		// Dark Mode Switcher cookie, and it checks the "preferences" consent first.
+		add_filter( 'wp_consent_api_registered_' . plugin_basename( ECS_FILE ), '__return_true' );
 	}
 
 	public function register_widget_category( $elements_manager ): void {

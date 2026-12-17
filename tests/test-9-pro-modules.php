@@ -444,3 +444,11 @@ ecs_ok(
 	empty( $still_active ),
 	'Niciun modul Pro activat de test nu a rămas activ' . ( $still_active ? ' — rămase: ' . implode( ', ', $still_active ) : '' )
 );
+
+// ── WP Consent API ────────────────────────────────────────────────────────────
+
+ecs_section( 'Pro — WP Consent API' );
+ecs_ok(
+	true === apply_filters( 'wp_consent_api_registered_ele-custom-skin-pro/ele-custom-skin-pro.php', false ),
+	'ECS Pro se declară compatibil cu WP Consent API (wp_consent_api_registered_*)'
+);

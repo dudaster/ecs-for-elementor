@@ -6,6 +6,9 @@
  * a cookie so PHP can add data-ecs-scheme="alt" to <html> before
  * first paint — cache-safe.
  *
+ * On sites with the WP Consent API, the cookie lasts a year only with
+ * consent for the "preferences" category; otherwise it is a session cookie.
+ *
  * No dependencies — vanilla JS, loaded in the footer.
  */
 (function () {
@@ -17,6 +20,7 @@
 
 	var COOKIE_NAME = 'ecs_color_scheme';
 	var ALT_VALUE   = 'alt';
+	var ONE_YEAR    = 31536000; // seconds
 
 	/**
 	 * Get the current active scheme ('alt' or null).
@@ -73,10 +77,49 @@
 	 */
 	function persistScheme(scheme) {
 		if (scheme === ALT_VALUE) {
-			document.cookie = COOKIE_NAME + '=alt; path=/; max-age=31536000; SameSite=Lax';
+			writeAltCookie();
 		} else {
 			document.cookie = COOKIE_NAME + '=; path=/; max-age=0; SameSite=Lax';
 		}
+	}
+
+	/**
+	 * Write the dark choice: for a year when it may be remembered, otherwise
+	 * as a session cookie (no max-age), which the browser drops on close.
+	 */
+	function writeAltCookie() {
+		var lifetime = canRemember() ? '; max-age=' + ONE_YEAR : '';
+		document.cookie = COOKIE_NAME + '=' + ALT_VALUE + '; path=/' + lifetime + '; SameSite=Lax';
+	}
+
+	/**
+	 * True while a consent plugin is still deciding the consent type (opt-in or
+	 * opt-out). Until then wp_has_consent() answers true for every category.
+	 */
+	function consentTypePending() {
+		return !! window.waitfor_consent_hook && typeof window.wp_consent_type === 'undefined';
+	}
+
+	/**
+	 * Whether the choice may be kept for a year. Without the WP Consent API
+	 * nothing changes; with it, the "preferences" category must be allowed.
+	 */
+	function canRemember() {
+		if ( typeof window.wp_has_consent !== 'function' ) {
+			return true;
+		}
+		return ! consentTypePending() && window.wp_has_consent( 'preferences' );
+	}
+
+	/**
+	 * Rewrite a stored dark choice to match the current consent. Page loads
+	 * pass extend=false: they only shorten the cookie, never restart its year.
+	 */
+	function syncCookieLifetime( extend ) {
+		if ( ! hasAltCookie() || ( canRemember() && ! extend ) ) {
+			return;
+		}
+		writeAltCookie();
 	}
 
 	/**
@@ -84,6 +127,10 @@
 	 */
 	function hasCookie() {
 		return /(?:^|;\s*)ecs_color_scheme=/.test( document.cookie );
+	}
+
+	function hasAltCookie() {
+		return /(?:^|;\s*)ecs_color_scheme=alt(?:;|$)/.test( document.cookie );
 	}
 
 	/**
@@ -179,6 +226,20 @@
 				} );
 			}
 		}
+
+		// WP Consent API: shorten a choice stored without consent (e.g. before
+		// the site added a cookie banner), and follow consent changes made later.
+		if ( ! consentTypePending() ) {
+			syncCookieLifetime( false );
+		}
+		document.addEventListener( 'wp_consent_type_defined', function () {
+			syncCookieLifetime( false );
+		} );
+		document.addEventListener( 'wp_listen_for_consent_change', function ( e ) {
+			if ( e.detail && e.detail.preferences ) {
+				syncCookieLifetime( true );
+			}
+		} );
 
 		// Delegate on document so Elementor re-renders don't require re-binding
 		document.addEventListener('click', handleClick);

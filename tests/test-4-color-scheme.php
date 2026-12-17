@@ -174,3 +174,36 @@ if ( $manager->is_active( 'color_scheme' ) ) {
 } else {
 	ecs_ok( true, 'color_scheme inactiv — skip' );
 }
+
+// ── Confidențialitate + WP Consent API ───────────────────────────────────────
+
+ecs_section( 'color_scheme — text politică confidențialitate și WP Consent API' );
+
+ecs_ok(
+	true === apply_filters( 'wp_consent_api_registered_' . plugin_basename( ECS_FILE ), false ),
+	'ECS se declară compatibil cu WP Consent API (wp_consent_api_registered_*)'
+);
+
+if ( $manager->is_active( 'color_scheme' ) ) {
+	$module = $manager->get( 'color_scheme' );
+
+	ecs_ok( false !== has_action( 'admin_init', [ $module, 'add_privacy_policy_content' ] ), 'admin_init → add_privacy_policy_content() înregistrat' );
+	ecs_ok( false !== has_action( 'init', [ $module, 'register_consent_cookie' ] ), 'init → register_consent_cookie() înregistrat' );
+
+	$policy = $module->get_privacy_policy_content();
+	ecs_ok( strpos( $policy, 'ecs_color_scheme' ) !== false, 'Textul de politică numește cookie-ul ecs_color_scheme' );
+	ecs_ok( strpos( $policy, 'one year' ) !== false && strpos( $policy, 'close your browser' ) !== false, 'Textul de politică spune durata: un an / până la închiderea browserului' );
+	ecs_ok( strpos( $policy, 'privacy-policy-tutorial' ) !== false, 'Textul de politică are nota pentru admin (privacy-policy-tutorial)' );
+	ecs_ok( $policy === wp_kses_post( $policy ), 'Textul de politică trece neschimbat prin wp_kses_post()' );
+	ecs_ok( strpos( $policy, "\u{2014}" ) === false, 'Textul de politică nu conține em dash' );
+
+	if ( function_exists( 'wp_get_cookie_info' ) ) {
+		$info = wp_get_cookie_info( 'ecs_color_scheme' );
+		ecs_ok( isset( $info['category'] ) && 'preferences' === $info['category'], 'WP Consent API activ: cookie-ul ecs_color_scheme e înregistrat în categoria preferences' );
+	} else {
+		$module->register_consent_cookie();
+		ecs_ok( true, 'WP Consent API absent: register_consent_cookie() nu face nimic (fără eroare)' );
+	}
+} else {
+	ecs_ok( true, 'color_scheme inactiv, skip' );
+}
