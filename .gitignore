@@ -18,6 +18,3 @@ Thumbs.db
 
 # WordPress
 *.log
-
-# Tests / local dev
-tests/results/
