@@ -31,6 +31,7 @@ function ECS_load_next_page(id){
     'action': 'ecsload',
     'nonce': ecs_ajax_params.nonce,
     'query': ecs_ajax_params.posts,
+    'query_sig': ecs_ajax_params.posts_sig,
     'ecs_ajax_settings': settings,
   };
 
